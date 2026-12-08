@@ -1,6 +1,7 @@
 'use client'
 
 import { Arrival } from '@/lib/types'
+import { etaLabels } from './etaLabels'
 import styles from './ArrivalCard.module.css'
 
 interface ArrivalCardProps {
@@ -72,7 +73,7 @@ export default function ArrivalCard({ arrival: a, index }: ArrivalCardProps) {
           // Bus berhenti: JANGAN tampilkan angka menit apa pun. Angka di sini akan
           // terbaca sebagai janji kedatangan, padahal bus tidak sedang menuju kemari.
           <>
-            <span className={styles.stoppedLabel}>Bus berhenti</span>
+            <span className={styles.stoppedLabel}>{etaLabels.stopped}</span>
             {a.stopped_seconds != null && (
               <span className={styles.stoppedSince}>sudah {formatDuration(a.stopped_seconds)}</span>
             )}
@@ -92,7 +93,9 @@ export default function ArrivalCard({ arrival: a, index }: ArrivalCardProps) {
             >
               {a.status === 'arriving' ? '~1' : a.eta_minutes}
             </span>
-            <span className={styles.etaUnit}>{a.status === 'arriving' ? 'ARRIVING' : 'MINS'}</span>
+            <span className={styles.etaUnit}>
+              {a.status === 'arriving' ? etaLabels.approaching : etaLabels.minutes}
+            </span>
           </>
         )}
       </div>

@@ -134,7 +134,6 @@
   font-family: var(--font-label);
   font-size: 0.55rem;
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--primary);
   opacity: 0.6;
   margin-top: 2px;

@@ -3,6 +3,7 @@
 import { useMemo } from 'react'
 import type { Arrival, Shuttle, StopEta } from '@/lib/types'
 import { WarningIcon, BusIcon } from '@/components/icons/Icons'
+import { etaLabels } from './etaLabels'
 import styles from './BusDetailList.module.css'
 
 interface BusDetailListProps {
@@ -101,7 +102,7 @@ export default function BusDetailList({ shuttle, stopEtas }: BusDetailListProps)
 
           <div className={styles.right}>
             {r.status === 'stopped' ? (
-              <span className={styles.stoppedLabel}>Berhenti</span>
+              <span className={styles.stoppedLabel}>{etaLabels.stopped}</span>
             ) : (
               <>
                 <span
@@ -117,7 +118,9 @@ export default function BusDetailList({ shuttle, stopEtas }: BusDetailListProps)
                 >
                   {r.status === 'arriving' ? '~1' : r.eta_minutes}
                 </span>
-                <span className={styles.etaUnit}>{r.status === 'arriving' ? 'TIBA' : 'MNT'}</span>
+                <span className={styles.etaUnit}>
+                  {r.status === 'arriving' ? etaLabels.approaching : etaLabels.minutes}
+                </span>
               </>
             )}
           </div>
